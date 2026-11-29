@@ -1,1 +1,22 @@
+# 1. Локальные переменные окружения
+.env
+.env.local
+.env.*.local
 
+# 2. Пакеты Node.js (если используете Tailwind CLI или сборщик Vite)
+node_modules/
+
+# 3. Логи и кэш сборщиков
+npm-debug.log*
+.cache/
+.parcel-cache/
+
+# 4. Служебные папки хостингов Cloudflare и Netlify
+.wrangler/
+.netlify/
+
+# 5. Системные файлы ОС и настройки редактора
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
