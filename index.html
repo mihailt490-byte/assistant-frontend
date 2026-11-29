@@ -93,13 +93,43 @@
     }
 
     /* =========================================================
-       ВЕРХНЯЯ ШАПКА И НАВИГАЦИЯ
+       ВЕРХНЯЯ ШАПКА, ДЕМО-ПЛАШКА И НАВИГАЦИЯ
        ========================================================= */
     .sticky-top {
       position: sticky;
       top: 0;
       z-index: 40;
       background-color: var(--bg);
+    }
+
+    .demo-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 16px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .demo-banner.is-visible {
+      display: flex;
+    }
+
+    .demo-banner-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .demo-banner-tag {
+      color: var(--accent);
     }
 
     .app-header {
@@ -1303,8 +1333,16 @@
 </head>
 <body>
   <div class="app" id="app-root">
-    <!-- Закреплённая техническая шапка и навигация по 7 модулям -->
+    <!-- Закреплённая техническая шапка, демо-плашка и навигация по 7 модулям -->
     <div class="sticky-top">
+      <div id="demo-banner" class="demo-banner" role="status">
+        <div class="demo-banner-left">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>ДЕМО-РЕЖИМ // ТОЛЬКО ПРОСМОТР</span>
+        </div>
+        <span class="demo-banner-tag">READ-ONLY</span>
+      </div>
+
       <header class="app-header">
         <div class="brand-group">
           <h1 class="brand-title">brain.</h1>
@@ -1407,12 +1445,31 @@
           }
         },
 
+        getInitData() {
+          try {
+            return window.Telegram?.WebApp?.initData || '';
+          } catch (e) {
+            return '';
+          }
+        },
+
         getUserId() {
           try {
             const id = window.Telegram?.WebApp?.initDataUnsafe?.user?.id;
             return String(id || 'demo_user');
           } catch (e) {
             return 'demo_user';
+          }
+        },
+
+        isDemoRequested() {
+          try {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startParam = window.Telegram?.WebApp?.initDataUnsafe?.start_param;
+            const initData = this.getInitData();
+            return startParam === 'demo' || urlParams.get('mode') === 'demo' || !initData;
+          } catch (e) {
+            return true;
           }
         },
 
@@ -1458,6 +1515,7 @@
 
       const appState = {
         userId: 'demo_user',
+        isDemoMode: false,
         activeModule: 'tasks',
         taskFilter: 'all', // all | active | done
         selectedMood: MOOD_TAGS[0],
@@ -1477,17 +1535,37 @@
         }
       };
 
+      function activateDemoMode() {
+        appState.isDemoMode = true;
+        const banner = document.getElementById('demo-banner');
+        if (banner) banner.classList.add('is-visible');
+        const userBadge = document.getElementById('user-badge');
+        if (userBadge) userBadge.textContent = 'UID // DEMO';
+        setConnectionStatus(appState.connectionStatus);
+      }
+
       /* ---------------------------------------------------------
-         3. СЕТЕВОЙ СЛОЙ (FETCH К FASTAPI)
+         3. СЕТЕВОЙ СЛОЙ (FETCH К FASTAPI С ПЕРЕДАЧЕЙ INITDATA)
          --------------------------------------------------------- */
       async function apiRequest(path, options = {}) {
+        const headers = {
+          'Content-Type': 'application/json',
+          'Authorization': TelegramBridge.getInitData(),
+          ...(appState.isDemoMode ? { 'X-Demo-Mode': 'true' } : {}),
+          ...(options.headers || {})
+        };
+
         const response = await fetch(`${API_BASE}${path}`, {
-          headers: {
-            'Content-Type': 'application/json',
-            ...(options.headers || {})
-          },
-          ...options
+          ...options,
+          headers
         });
+
+        if (response.status === 403) {
+          activateDemoMode();
+          const err = new Error('DEMO_READ_ONLY');
+          err.isDemoBlocked = true;
+          throw err;
+        }
 
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
@@ -1562,7 +1640,7 @@
           text.textContent = 'СИНХРОНИЗАЦИЯ...';
         } else if (status === 'online') {
           dot.classList.add('is-online');
-          const modeSuffix = appState.userId === 'demo_user' ? ' [DEMO]' : '';
+          const modeSuffix = appState.isDemoMode ? ' [DEMO]' : '';
           text.textContent = `ОНЛАЙН // 7 МОДУЛЕЙ${modeSuffix}`;
         } else {
           dot.classList.add('is-error');
@@ -1677,7 +1755,7 @@
         if (appState.toastTimer) clearTimeout(appState.toastTimer);
         appState.toastTimer = setTimeout(() => {
           el.classList.remove('is-visible');
-        }, isError ? 3200 : 2000);
+        }, isError ? 3200 : 2200);
       }
 
       function updateLiveClock() {
@@ -2210,6 +2288,13 @@
         if (appState.isSubmitting) return;
         setFormNotice('', false);
 
+        if (appState.isDemoMode) {
+          setFormNotice('ДЕМО-РЕЖИМ: СОХРАНЕНИЕ ОТКЛЮЧЕНО (ТОЛЬКО ПРОСМОТР)', true);
+          showToast('ДЕМО-РЕЖИМ // ТОЛЬКО ПРОСМОТР');
+          TelegramBridge.haptic('light');
+          return;
+        }
+
         const fd = new FormData(event.currentTarget);
         const mod = appState.activeModule;
         let payload = null;
@@ -2283,8 +2368,14 @@
           TelegramBridge.haptic('medium');
           showToast('ЗАПИСЬ СОХРАНЕНА');
         } catch (err) {
-          console.error('Save error:', err);
           setSubmitState(false);
+          if (err && err.isDemoBlocked) {
+            setConnectionStatus('online');
+            setFormNotice('ДЕМО-РЕЖИМ: СОХРАНЕНИЕ ОТКЛЮЧЕНО (ТОЛЬКО ПРОСМОТР)', true);
+            showToast('ДЕМО-РЕЖИМ // ТОЛЬКО ПРОСМОТР');
+            return;
+          }
+          console.error('Save error:', err);
           setConnectionStatus('error');
           setFormNotice('ОШИБКА СОХРАНЕНИЯ НА СЕРВЕР', true);
           showToast('ОШИБКА СЕТИ ПРИ СОХРАНЕНИИ', true);
@@ -2295,6 +2386,12 @@
          7. ДЕЙСТВИЯ С ЭЛЕМЕНТАМИ (PUT / DELETE / OPEN)
          --------------------------------------------------------- */
       async function handleToggleTask(btn) {
+        if (appState.isDemoMode) {
+          TelegramBridge.haptic('light');
+          showToast('ДЕМО-РЕЖИМ // ТОЛЬКО ПРОСМОТР');
+          return;
+        }
+
         const id = btn.getAttribute('data-id');
         const currentStatus = btn.getAttribute('data-status');
         const nextStatus = currentStatus === 'done' ? 'todo' : 'done';
@@ -2310,14 +2407,25 @@
           TelegramBridge.haptic('light');
           renderApp();
         } catch (err) {
-          console.error('Toggle task error:', err);
           btn.disabled = false;
+          if (err && err.isDemoBlocked) {
+            setConnectionStatus('online');
+            showToast('ДЕМО-РЕЖИМ // ТОЛЬКО ПРОСМОТР');
+            return;
+          }
+          console.error('Toggle task error:', err);
           setConnectionStatus('error');
           showToast('НЕ УДАЛОСЬ ОБНОВИТЬ СТАТУС', true);
         }
       }
 
       async function handleDeleteItem(btn) {
+        if (appState.isDemoMode) {
+          TelegramBridge.haptic('light');
+          showToast('ДЕМО-РЕЖИМ // ТОЛЬКО ПРОСМОТР');
+          return;
+        }
+
         const modId = btn.getAttribute('data-module');
         const itemId = btn.getAttribute('data-id');
         if (!modId || !itemId) return;
@@ -2333,8 +2441,13 @@
           renderApp();
           showToast('ЗАПИСЬ УДАЛЕНА');
         } catch (err) {
-          console.error('Delete error:', err);
           btn.disabled = false;
+          if (err && err.isDemoBlocked) {
+            setConnectionStatus('online');
+            showToast('ДЕМО-РЕЖИМ // ТОЛЬКО ПРОСМОТР');
+            return;
+          }
+          console.error('Delete error:', err);
           setConnectionStatus('error');
           showToast('ОШИБКА СЕТИ ПРИ УДАЛЕНИИ', true);
         }
@@ -2344,13 +2457,11 @@
          8. ПРИВЯЗКА ОБРАБОТЧИКОВ СОБЫТИЙ
          --------------------------------------------------------- */
       function bindEvents() {
-        // Кнопка принудительной синхронизации в шапке
         document.getElementById('refresh-btn').addEventListener('click', () => {
           TelegramBridge.haptic('light');
           syncAllModules(true);
         });
 
-        // Переключение вкладок
         document.getElementById('tabs-nav').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-tab]');
           if (!btn) return;
@@ -2362,7 +2473,6 @@
           }
         });
 
-        // Делегирование кликов внутри основного списка
         document.getElementById('main-area').addEventListener('click', (e) => {
           const filterBtn = e.target.closest('[data-task-filter]');
           if (filterBtn) {
@@ -2393,7 +2503,6 @@
           }
         });
 
-        // Открытие и закрытие шторки
         document.getElementById('fab-btn').addEventListener('click', openSheet);
         document.getElementById('sheet-close-btn').addEventListener('click', closeSheet);
         document.getElementById('sheet-overlay').addEventListener('click', (e) => {
@@ -2403,7 +2512,6 @@
           if (e.key === 'Escape') closeSheet();
         });
 
-        // Интерактив внутри формы (выбор настроения и геолокация)
         document.getElementById('sheet-fields').addEventListener('click', (e) => {
           const moodBtn = e.target.closest('[data-mood]');
           if (moodBtn) {
@@ -2441,7 +2549,6 @@
           }
         });
 
-        // Отправка формы
         document.getElementById('sheet-form').addEventListener('submit', handleSheetSubmit);
       }
 
@@ -2452,9 +2559,13 @@
         TelegramBridge.init();
         appState.userId = TelegramBridge.getUserId();
 
-        const userBadge = document.getElementById('user-badge');
-        if (userBadge) {
-          userBadge.textContent = `UID // ${appState.userId}`;
+        if (TelegramBridge.isDemoRequested()) {
+          activateDemoMode();
+        } else {
+          const userBadge = document.getElementById('user-badge');
+          if (userBadge) {
+            userBadge.textContent = `UID // ${appState.userId}`;
+          }
         }
 
         updateLiveClock();
