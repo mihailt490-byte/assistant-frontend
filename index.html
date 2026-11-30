@@ -93,13 +93,61 @@
     }
 
     /* =========================================================
-       ВЕРХНЯЯ ШАПКА, ДЕМО-ПЛАШКА И НАВИГАЦИЯ
+       ВЕРХНЯЯ ШАПКА, ПЛАШКИ РЕЖИМОВ И НАВИГАЦИЯ
        ========================================================= */
     .sticky-top {
       position: sticky;
       top: 0;
       z-index: 40;
       background-color: var(--bg);
+    }
+
+    /* Акцентная плашка просмотра чужого профиля (только для admin) */
+    .impersonate-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .impersonate-banner.is-visible {
+      display: flex;
+    }
+
+    .impersonate-label {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-impersonate-exit {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background-color: transparent;
+      color: #FFFFFF;
+      padding: 3px 7px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-impersonate-exit:hover,
+    .btn-impersonate-exit:active {
+      background-color: var(--ink);
+      border-color: var(--ink);
     }
 
     .demo-banner {
@@ -412,7 +460,7 @@
       margin-top: 4px;
     }
 
-    /* Панель фильтров задач */
+    /* Панель фильтров */
     .sub-bar {
       display: flex;
       align-items: center;
@@ -1013,6 +1061,202 @@
       color: var(--accent);
     }
 
+    /* =========================================================
+       08. АДМИН-ПАНЕЛЬ (УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ)
+       ========================================================= */
+    .admin-summary {
+      background-color: var(--ink);
+      color: #FFFFFF;
+      padding: 16px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .admin-summary-top {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+      margin-bottom: 6px;
+    }
+
+    .admin-summary-stats {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .admin-summary-accent {
+      color: var(--accent);
+    }
+
+    .user-card {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .user-card.is-viewing {
+      border-left: 3px solid var(--accent);
+      background-color: #FFFBF9;
+    }
+
+    .user-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .user-card-identity {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .user-card-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .user-card-handle {
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .user-card-uid {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+    }
+
+    .role-badge {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border: 1px solid var(--ink);
+    }
+
+    .role-badge.is-admin {
+      background-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .role-badge.is-user {
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .role-badge.is-demo {
+      border-color: var(--border);
+      background-color: var(--bg);
+      color: var(--muted);
+    }
+
+    .user-card-stats {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .user-card-actions {
+      margin-top: 12px;
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .btn-admin-profile {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border: 1px solid var(--ink);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .btn-admin-profile:hover,
+    .btn-admin-profile:active,
+    .btn-admin-profile.is-current {
+      background-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-admin-role {
+      flex: 1 1 auto;
+      padding: 8px 10px;
+      border: 1px solid var(--ink);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .btn-admin-role.is-active-user {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-admin-role.is-active-user:hover {
+      background-color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-admin-role:not(.is-active-user):hover {
+      background-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-admin-del {
+      width: 34px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .btn-admin-del:hover,
+    .btn-admin-del:active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
     /* Нижний технический футер */
     .app-footer {
       margin-top: auto;
@@ -1333,8 +1577,15 @@
 </head>
 <body>
   <div class="app" id="app-root">
-    <!-- Закреплённая техническая шапка, демо-плашка и навигация по 7 модулям -->
+    <!-- Закреплённая техническая шапка, плашки режимов и навигация -->
     <div class="sticky-top">
+      <!-- Оранжевая плашка активного профиля (видна только админу при переключении) -->
+      <div id="impersonate-banner" class="impersonate-banner" role="status">
+        <span id="impersonate-label" class="impersonate-label">ПРОФИЛЬ: —</span>
+        <button type="button" id="impersonate-exit-btn" class="btn-impersonate-exit">[ ВЕРНУТЬСЯ × ]</button>
+      </div>
+
+      <!-- Чёрная плашка демо-режима -->
       <div id="demo-banner" class="demo-banner" role="status">
         <div class="demo-banner-left">
           <span class="status-dot" aria-hidden="true"></span>
@@ -1411,7 +1662,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- =========================================================
-       КЛИЕНТСКАЯ ЛОГИКА И ИНТЕГРАЦИЯ С FASTAPI НА RENDER
+       КЛИЕНТСКАЯ ЛОГИКА, РОЛИ (ADMIN / USER / DEMO) И API
        ========================================================= -->
   <script>
     (function () {
@@ -1499,9 +1750,9 @@
       };
 
       /* ---------------------------------------------------------
-         2. МЕТАДАННЫЕ 7 МОДУЛЕЙ И СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+         2. МЕТАДАННЫЕ МОДУЛЕЙ И СОСТОЯНИЕ ПРИЛОЖЕНИЯ
          --------------------------------------------------------- */
-      const MODULES = [
+      const BASE_MODULES = [
         { id: 'tasks',      code: '01', nav: 'ЗАДАЧИ',   title: 'задачи.',   eyebrow: 'ДЕДЛАЙНЫ И ПРИОРИТЕТЫ' },
         { id: 'notes',      code: '02', nav: 'ЗАМЕТКИ',  title: 'заметки.',  eyebrow: 'БУФЕР МЫСЛЕЙ И ТЕЗИСОВ' },
         { id: 'subs',       code: '03', nav: 'ПОДПИСКИ', title: 'подписки.', eyebrow: 'ЕЖЕМЕСЯЧНЫЕ СПИСАНИЯ' },
@@ -1511,14 +1762,27 @@
         { id: 'countdowns', code: '07', nav: 'СЧЁТЧИКИ', title: 'счётчики.', eyebrow: 'ОБРАТНЫЙ ОТСЧЁТ' }
       ];
 
+      const ADMIN_MODULE = {
+        id: 'admin',
+        code: '08',
+        nav: 'АДМИН',
+        title: 'админ.',
+        eyebrow: 'УПРАВЛЕНИЕ ДОСТУПОМ'
+      };
+
       const MOOD_TAGS = ['[ФОКУС]', '[СПОКОЙСТВИЕ]', '[ЭНЕРГИЯ]', '[УСТАЛОСТЬ]'];
 
       const appState = {
         userId: 'demo_user',
+        realUserId: null,
+        role: 'demo', // 'admin' | 'user' | 'demo'
         isDemoMode: false,
+        impersonateUser: null, // { user_id: string, label: string } | null
         activeModule: 'tasks',
-        taskFilter: 'all', // all | active | done
+        taskFilter: 'all',     // all | active | done
+        adminFilter: 'all',    // all | user | demo
         selectedMood: MOOD_TAGS[0],
+        selectedNewRole: 'user',
         initialLoading: true,
         isSyncing: false,
         isSubmitting: false,
@@ -1531,27 +1795,66 @@
           links: [],
           diary: [],
           geo: [],
-          countdowns: []
+          countdowns: [],
+          admin: []
         }
       };
 
+      function getVisibleModules() {
+        return appState.role === 'admin' ? [...BASE_MODULES, ADMIN_MODULE] : BASE_MODULES;
+      }
+
+      function updateModeBanners() {
+        const demoBanner = document.getElementById('demo-banner');
+        const impBanner = document.getElementById('impersonate-banner');
+        const impLabel = document.getElementById('impersonate-label');
+        const userBadge = document.getElementById('user-badge');
+
+        if (demoBanner) {
+          demoBanner.classList.toggle('is-visible', appState.isDemoMode);
+        }
+
+        const isImpersonating = appState.role === 'admin' && Boolean(appState.impersonateUser);
+        if (impBanner) {
+          impBanner.classList.toggle('is-visible', isImpersonating);
+        }
+        if (impLabel && isImpersonating) {
+          impLabel.textContent = `ПРОФИЛЬ: ${appState.impersonateUser.label} (ID: ${appState.impersonateUser.user_id})`;
+        }
+
+        if (userBadge) {
+          if (appState.isDemoMode) {
+            userBadge.textContent = 'UID // DEMO';
+          } else if (appState.role === 'admin') {
+            userBadge.textContent = `UID // ${appState.realUserId || appState.userId} [ADMIN]`;
+          } else {
+            userBadge.textContent = `UID // ${appState.realUserId || appState.userId}`;
+          }
+        }
+      }
+
       function activateDemoMode() {
         appState.isDemoMode = true;
-        const banner = document.getElementById('demo-banner');
-        if (banner) banner.classList.add('is-visible');
-        const userBadge = document.getElementById('user-badge');
-        if (userBadge) userBadge.textContent = 'UID // DEMO';
+        appState.role = 'demo';
+        appState.impersonateUser = null;
+        if (appState.activeModule === 'admin') {
+          appState.activeModule = 'tasks';
+        }
+        updateModeBanners();
         setConnectionStatus(appState.connectionStatus);
       }
 
       /* ---------------------------------------------------------
-         3. СЕТЕВОЙ СЛОЙ (FETCH К FASTAPI С ПЕРЕДАЧЕЙ INITDATA)
+         3. СЕТЕВОЙ СЛОЙ (INITDATA + X-TARGET-USER-ID)
          --------------------------------------------------------- */
       async function apiRequest(path, options = {}) {
         const headers = {
           'Content-Type': 'application/json',
           'Authorization': TelegramBridge.getInitData(),
           ...(appState.isDemoMode ? { 'X-Demo-Mode': 'true' } : {}),
+          ...(appState.role === 'admin' && appState.impersonateUser
+            ? { 'X-Target-User-Id': appState.impersonateUser.user_id }
+            : {}),
           ...(options.headers || {})
         };
 
@@ -1560,25 +1863,73 @@
           headers
         });
 
+        const contentType = response.headers.get('content-type') || '';
+        const isJson = contentType.includes('application/json');
+
         if (response.status === 403) {
-          activateDemoMode();
-          const err = new Error('DEMO_READ_ONLY');
+          let detail = '';
+          if (isJson) {
+            try {
+              const body = await response.json();
+              detail = body.detail || '';
+            } catch (e) {}
+          }
+          if (appState.role !== 'admin') {
+            activateDemoMode();
+          }
+          const err = new Error(detail || 'DEMO_READ_ONLY');
           err.isDemoBlocked = true;
           throw err;
         }
 
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+          let detail = `HTTP ${response.status}`;
+          if (isJson) {
+            try {
+              const body = await response.json();
+              if (body && body.detail) detail = body.detail;
+            } catch (e) {}
+          }
+          throw new Error(detail);
         }
 
-        const contentType = response.headers.get('content-type') || '';
-        if (contentType.includes('application/json')) {
-          return response.json();
+        return isJson ? response.json() : null;
+      }
+
+      async function fetchMe() {
+        const me = await apiRequest('/me', { method: 'GET' });
+        if (!me) return;
+
+        appState.role = me.role || 'demo';
+        if (me.user_id) {
+          appState.realUserId = String(me.user_id);
+          appState.userId = String(me.user_id);
         }
-        return null;
+
+        if (appState.role === 'demo') {
+          appState.isDemoMode = true;
+          appState.impersonateUser = null;
+        } else {
+          appState.isDemoMode = false;
+        }
+
+        updateModeBanners();
+      }
+
+      async function fetchAdminUsers() {
+        if (appState.role !== 'admin') {
+          appState.data.admin = [];
+          return [];
+        }
+        const list = await apiRequest('/admin/users', { method: 'GET' });
+        appState.data.admin = Array.isArray(list) ? list : [];
+        return appState.data.admin;
       }
 
       async function fetchModule(moduleId) {
+        if (moduleId === 'admin') {
+          return fetchAdminUsers();
+        }
         const uid = encodeURIComponent(appState.userId);
         const list = await apiRequest(`/${moduleId}?user_id=${uid}`, { method: 'GET' });
         appState.data[moduleId] = Array.isArray(list) ? list : [];
@@ -1596,8 +1947,16 @@
           refreshBtn.classList.add('is-spinning');
         }
 
+        // Сначала узнаем актуальную роль пользователя (/me)
+        try {
+          await fetchMe();
+        } catch (err) {
+          console.warn('/me check failed:', err);
+        }
+
+        const modulesToLoad = getVisibleModules();
         const results = await Promise.allSettled(
-          MODULES.map((mod) => fetchModule(mod.id))
+          modulesToLoad.map((mod) => fetchModule(mod.id))
         );
 
         const failedCount = results.filter((r) => r.status === 'rejected').length;
@@ -1610,7 +1969,7 @@
           refreshBtn.classList.remove('is-spinning');
         }
 
-        if (failedCount === MODULES.length) {
+        if (failedCount === modulesToLoad.length) {
           setConnectionStatus('error');
           showToast('ОШИБКА СЕТИ: СЕРВЕР НЕ ОТВЕЧАЕТ', true);
         } else if (failedCount > 0) {
@@ -1640,8 +1999,13 @@
           text.textContent = 'СИНХРОНИЗАЦИЯ...';
         } else if (status === 'online') {
           dot.classList.add('is-online');
-          const modeSuffix = appState.isDemoMode ? ' [DEMO]' : '';
-          text.textContent = `ОНЛАЙН // 7 МОДУЛЕЙ${modeSuffix}`;
+          const modCount = getVisibleModules().length;
+          const modeSuffix = appState.isDemoMode
+            ? ' [DEMO]'
+            : appState.impersonateUser
+              ? ' [VIEW]'
+              : '';
+          text.textContent = `ОНЛАЙН // ${modCount} МОДУЛЕЙ${modeSuffix}`;
         } else {
           dot.classList.add('is-error');
           text.classList.add('is-error');
@@ -1686,7 +2050,8 @@
 
       function formatDateOnly(dateStr) {
         if (!dateStr) return '—';
-        const parts = String(dateStr).split('-');
+        const clean = String(dateStr).split(' ')[0];
+        const parts = clean.split('-');
         if (parts.length === 3) {
           return `${parts[2]}.${parts[1]}.${parts[0]}`;
         }
@@ -1766,13 +2131,14 @@
       }
 
       /* ---------------------------------------------------------
-         5. РЕНДЕР НАВИГАЦИИ И ВСЕХ 7 МОДУЛЕЙ
+         5. РЕНДЕР НАВИГАЦИИ И ВСЕХ МОДУЛЕЙ (01–08)
          --------------------------------------------------------- */
       function renderTabs() {
         const nav = document.getElementById('tabs-nav');
         if (!nav) return;
 
-        nav.innerHTML = MODULES.map((mod) => {
+        const modules = getVisibleModules();
+        nav.innerHTML = modules.map((mod) => {
           const activeClass = mod.id === appState.activeModule ? ' is-active' : '';
           return (
             `<button type="button" class="tab-btn${activeClass}" data-tab="${mod.id}">` +
@@ -2098,9 +2464,105 @@
         return renderSectionHead(mod, `СОБЫТИЙ: ${pad2(items.length)}`) + bodyHtml;
       }
 
+      /* 08. АДМИН-ПАНЕЛЬ */
+      function renderAdmin(mod) {
+        const users = appState.data.admin;
+        const activeUsersCount = users.filter((u) => u.role === 'user' || u.role === 'admin').length;
+        const userRoleCount = users.filter((u) => u.role === 'user').length;
+        const demoRoleCount = users.filter((u) => u.role === 'demo').length;
+
+        const filtered = users.filter((u) => {
+          if (appState.adminFilter === 'user') return u.role === 'user' || u.role === 'admin';
+          if (appState.adminFilter === 'demo') return u.role === 'demo';
+          return true;
+        });
+
+        const summaryHtml =
+          `<div class="admin-summary">` +
+            `<div class="admin-summary-top">ИТОГО ПОЛЬЗОВАТЕЛЕЙ // БАЗА ДАННЫХ</div>` +
+            `<div class="admin-summary-stats">` +
+              `<span>ВСЕГО: ${pad2(users.length)}</span>` +
+              `<span>//</span>` +
+              `<span class="admin-summary-accent">АКТИВНЫХ: ${pad2(activeUsersCount)}</span>` +
+              `<span>//</span>` +
+              `<span>DEMO: ${pad2(demoRoleCount)}</span>` +
+            `</div>` +
+          `</div>`;
+
+        const subBar =
+          `<div class="sub-bar">` +
+            `<div class="sub-bar-label">ФИЛЬТР // <strong>${filtered.length}</strong></div>` +
+            `<div class="filter-group" role="group" aria-label="Фильтр пользователей">` +
+              `<button type="button" class="filter-btn${appState.adminFilter === 'all' ? ' is-active' : ''}" data-admin-filter="all">ВСЕ (${pad2(users.length)})</button>` +
+              `<button type="button" class="filter-btn${appState.adminFilter === 'user' ? ' is-active' : ''}" data-admin-filter="user">USER (${pad2(userRoleCount + (users.some(u => u.role === 'admin') ? 1 : 0))})</button>` +
+              `<button type="button" class="filter-btn${appState.adminFilter === 'demo' ? ' is-active' : ''}" data-admin-filter="demo">DEMO (${pad2(demoRoleCount)})</button>` +
+            `</div>` +
+          `</div>`;
+
+        let bodyHtml = '';
+        if (appState.initialLoading) {
+          bodyHtml = renderLoadingState();
+        } else if (filtered.length === 0) {
+          bodyHtml = renderEmptyState();
+        } else {
+          bodyHtml = '<div class="item-list">' + filtered.map((u) => {
+            const isAdmin = u.role === 'admin';
+            const isUser = u.role === 'user';
+            const displayName = u.first_name || (u.username ? `@${u.username}` : `User ${u.user_id}`);
+            const handlePart = u.username ? ` <span class="user-card-handle">(@${escapeHtml(u.username)})</span>` : '';
+            const labelForBanner = u.username ? `@${u.username}` : displayName;
+            const badgeClass = isAdmin ? 'is-admin' : (isUser ? 'is-user' : 'is-demo');
+            const isCurrentlyViewing =
+              (appState.impersonateUser && appState.impersonateUser.user_id === u.user_id) ||
+              (!appState.impersonateUser && u.user_id === appState.realUserId);
+
+            const roleBtnHtml = isAdmin
+              ? `<button type="button" class="btn-admin-role" disabled>ДОСТУП: ADMIN</button>`
+              : `<button type="button" class="btn-admin-role${isUser ? ' is-active-user' : ''}" ` +
+                  `data-action="toggle-user-role" ` +
+                  `data-uid="${escapeHtml(u.user_id)}" ` +
+                  `data-role="${escapeHtml(u.role)}">` +
+                  `ДОСТУП: ${isUser ? 'USER' : 'DEMO'}` +
+                `</button>`;
+
+            const delBtnHtml = isAdmin
+              ? ''
+              : `<button type="button" class="btn-admin-del" data-action="delete-user" data-uid="${escapeHtml(u.user_id)}" aria-label="Удалить пользователя">×</button>`;
+
+            return (
+              `<article class="user-card${isCurrentlyViewing ? ' is-viewing' : ''}">` +
+                `<div class="user-card-head">` +
+                  `<div class="user-card-identity">` +
+                    `<h3 class="user-card-name">${escapeHtml(displayName)}${handlePart}</h3>` +
+                    `<div class="user-card-uid">UID: ${escapeHtml(u.user_id)}</div>` +
+                  `</div>` +
+                  `<span class="role-badge ${badgeClass}">${escapeHtml(u.role)}</span>` +
+                `</div>` +
+                `<div class="user-card-stats">` +
+                  `ЗАМЕТОК: ${pad2(u.notes_count || 0)} // ЗАДАЧ: ${pad2(u.tasks_count || 0)} // ДОБАВЛЕН: ${formatDateOnly(u.created_at)}` +
+                `</div>` +
+                `<div class="user-card-actions">` +
+                  `<button type="button" class="btn-admin-profile${isCurrentlyViewing ? ' is-current' : ''}" ` +
+                    `data-action="impersonate" ` +
+                    `data-uid="${escapeHtml(u.user_id)}" ` +
+                    `data-label="${escapeHtml(labelForBanner)}">` +
+                    `${isCurrentlyViewing ? 'ОТКРЫТ ✓' : 'ПРОФИЛЬ →'}` +
+                  `</button>` +
+                  roleBtnHtml +
+                  delBtnHtml +
+                `</div>` +
+              `</article>`
+            );
+          }).join('') + '</div>';
+        }
+
+        return renderSectionHead(mod, `ЮЗЕРОВ: ${pad2(users.length)}`) + summaryHtml + subBar + bodyHtml;
+      }
+
       function renderApp() {
         renderTabs();
-        const mod = MODULES.find((m) => m.id === appState.activeModule) || MODULES[0];
+        const modules = getVisibleModules();
+        const mod = modules.find((m) => m.id === appState.activeModule) || modules[0];
         const main = document.getElementById('main-area');
         if (!main) return;
 
@@ -2112,6 +2574,7 @@
         else if (mod.id === 'diary') html = renderDiary(mod);
         else if (mod.id === 'geo') html = renderGeo(mod);
         else if (mod.id === 'countdowns') html = renderCountdowns(mod);
+        else if (mod.id === 'admin') html = renderAdmin(mod);
 
         main.innerHTML = html;
       }
@@ -2254,11 +2717,39 @@
           );
         }
 
+        if (moduleId === 'admin') {
+          appState.selectedNewRole = 'user';
+          return (
+            `<div class="field-group">` +
+              `<label class="field-label" for="inp-admin-uid">TELEGRAM ID ПОЛЬЗОВАТЕЛЯ *</label>` +
+              `<input id="inp-admin-uid" name="user_id" type="text" inputmode="numeric" class="field-input is-mono" placeholder="Например: 111222333" required />` +
+            `</div>` +
+            `<div class="field-group" style="margin-top:14px;">` +
+              `<span class="field-label">УРОВЕНЬ ДОСТУПА</span>` +
+              `<div class="mood-grid" id="role-grid">` +
+                `<button type="button" class="mood-btn is-selected" data-new-role="user">[ USER — ПОЛНЫЙ ДОСТУП ]</button>` +
+                `<button type="button" class="mood-btn" data-new-role="demo">[ DEMO — ПРОСМОТР ]</button>` +
+              `</div>` +
+            `</div>` +
+            `<div class="field-row-2" style="margin-top:14px;">` +
+              `<div class="field-group">` +
+                `<label class="field-label" for="inp-admin-name">ИМЯ / ЗАМЕТКА</label>` +
+                `<input id="inp-admin-name" name="first_name" type="text" class="field-input" placeholder="Иван" />` +
+              `</div>` +
+              `<div class="field-group">` +
+                `<label class="field-label" for="inp-admin-username">USERNAME</label>` +
+                `<input id="inp-admin-username" name="username" type="text" class="field-input is-mono" placeholder="@username" />` +
+              `</div>` +
+            `</div>`
+          );
+        }
+
         return '';
       }
 
       function openSheet() {
-        const mod = MODULES.find((m) => m.id === appState.activeModule) || MODULES[0];
+        const modules = getVisibleModules();
+        const mod = modules.find((m) => m.id === appState.activeModule) || modules[0];
         document.getElementById('sheet-title').textContent = `+ ${mod.code} ${mod.nav}`;
         document.getElementById('sheet-fields').innerHTML = buildModalFields(mod.id);
         setFormNotice('', false);
@@ -2297,17 +2788,14 @@
 
         const fd = new FormData(event.currentTarget);
         const mod = appState.activeModule;
+        let endpoint = `/${mod}`;
         let payload = null;
 
         if (mod === 'tasks') {
           const title = String(fd.get('title') || '').trim();
           const deadlineRaw = String(fd.get('deadline') || '').trim();
           if (!title) return setFormNotice('ВВЕДИТЕ НАЗВАНИЕ ЗАДАЧИ', true);
-          payload = {
-            user_id: appState.userId,
-            title,
-            deadline: deadlineRaw || null
-          };
+          payload = { user_id: appState.userId, title, deadline: deadlineRaw || null };
         } else if (mod === 'notes') {
           const text = String(fd.get('text') || '').trim();
           if (!text) return setFormNotice('ВВЕДИТЕ ТЕКСТ ЗАМЕТКИ', true);
@@ -2330,12 +2818,7 @@
           const text = String(fd.get('text') || '').trim();
           const date_str = String(fd.get('date_str') || '').trim() || todayDDMMYYYY();
           if (!text) return setFormNotice('ВВЕДИТЕ ТЕКСТ ЗАПИСИ', true);
-          payload = {
-            user_id: appState.userId,
-            mood: appState.selectedMood || MOOD_TAGS[0],
-            text,
-            date_str
-          };
+          payload = { user_id: appState.userId, mood: appState.selectedMood || MOOD_TAGS[0], text, date_str };
         } else if (mod === 'geo') {
           const text = String(fd.get('text') || '').trim();
           const lat = parseFloat(fd.get('lat'));
@@ -2350,13 +2833,27 @@
           if (!title) return setFormNotice('ВВЕДИТЕ НАЗВАНИЕ СОБЫТИЯ', true);
           if (!target_date) return setFormNotice('ВЫБЕРИТЕ ЦЕЛЕВУЮ ДАТУ', true);
           payload = { user_id: appState.userId, title, target_date };
+        } else if (mod === 'admin') {
+          const targetUid = String(fd.get('user_id') || '').trim();
+          const firstName = String(fd.get('first_name') || '').trim();
+          const username = String(fd.get('username') || '').trim().replace(/^@+/, '');
+          if (!/^\d+$/.test(targetUid)) {
+            return setFormNotice('TELEGRAM ID ДОЛЖЕН СОСТОЯТЬ ТОЛЬКО ИЗ ЦИФР', true);
+          }
+          endpoint = '/admin/users';
+          payload = {
+            user_id: targetUid,
+            role: appState.selectedNewRole || 'user',
+            first_name: firstName,
+            username
+          };
         }
 
         if (!payload) return;
 
         setSubmitState(true);
         try {
-          await apiRequest(`/${mod}`, {
+          await apiRequest(endpoint, {
             method: 'POST',
             body: JSON.stringify(payload)
           });
@@ -2366,7 +2863,7 @@
           closeSheet();
           renderApp();
           TelegramBridge.haptic('medium');
-          showToast('ЗАПИСЬ СОХРАНЕНА');
+          showToast(mod === 'admin' ? 'ПОЛЬЗОВАТЕЛЬ СОХРАНЁН' : 'ЗАПИСЬ СОХРАНЕНА');
         } catch (err) {
           setSubmitState(false);
           if (err && err.isDemoBlocked) {
@@ -2376,14 +2873,13 @@
             return;
           }
           console.error('Save error:', err);
-          setConnectionStatus('error');
-          setFormNotice('ОШИБКА СОХРАНЕНИЯ НА СЕРВЕР', true);
-          showToast('ОШИБКА СЕТИ ПРИ СОХРАНЕНИИ', true);
+          setFormNotice(err.message || 'ОШИБКА СОХРАНЕНИЯ НА СЕРВЕР', true);
+          showToast('ОШИБКА ПРИ СОХРАНЕНИИ', true);
         }
       }
 
       /* ---------------------------------------------------------
-         7. ДЕЙСТВИЯ С ЭЛЕМЕНТАМИ (PUT / DELETE / OPEN)
+         7. ДЕЙСТВИЯ С ЭЛЕМЕНТАМИ И АДМИН-КОМАНДЫ
          --------------------------------------------------------- */
       async function handleToggleTask(btn) {
         if (appState.isDemoMode) {
@@ -2453,6 +2949,77 @@
         }
       }
 
+      async function handleSwitchProfile(uid, label) {
+        if (appState.role !== 'admin') return;
+
+        if (uid === appState.realUserId) {
+          appState.impersonateUser = null;
+          showToast('ВОЗВРАТ В СВОЙ ПРОФИЛЬ');
+        } else {
+          appState.impersonateUser = { user_id: uid, label: label || uid };
+          showToast(`ПРОФИЛЬ: ${label || uid}`);
+        }
+
+        updateModeBanners();
+        appState.activeModule = 'tasks';
+        TelegramBridge.haptic('medium');
+        await syncAllModules(false);
+      }
+
+      async function handleExitImpersonation() {
+        if (!appState.impersonateUser) return;
+        appState.impersonateUser = null;
+        updateModeBanners();
+        TelegramBridge.haptic('light');
+        showToast('ВОЗВРАТ В СВОЙ ПРОФИЛЬ');
+        await syncAllModules(false);
+      }
+
+      async function handleToggleUserRole(btn) {
+        const uid = btn.getAttribute('data-uid');
+        const currentRole = btn.getAttribute('data-role');
+        if (!uid) return;
+
+        const nextRole = currentRole === 'user' ? 'demo' : 'user';
+        btn.disabled = true;
+        try {
+          await apiRequest('/admin/users', {
+            method: 'POST',
+            body: JSON.stringify({ user_id: uid, role: nextRole })
+          });
+          await fetchAdminUsers();
+          TelegramBridge.haptic('light');
+          renderApp();
+          showToast(`ДОСТУП ДЛЯ ${uid}: ${nextRole.toUpperCase()}`);
+        } catch (err) {
+          btn.disabled = false;
+          showToast(err.message || 'ОШИБКА СМЕНЫ РОЛИ', true);
+        }
+      }
+
+      async function handleDeleteUser(btn) {
+        const uid = btn.getAttribute('data-uid');
+        if (!uid) return;
+
+        btn.disabled = true;
+        try {
+          await apiRequest(`/admin/users/${encodeURIComponent(uid)}`, {
+            method: 'DELETE'
+          });
+          if (appState.impersonateUser && appState.impersonateUser.user_id === uid) {
+            appState.impersonateUser = null;
+            updateModeBanners();
+          }
+          await fetchAdminUsers();
+          TelegramBridge.haptic('light');
+          renderApp();
+          showToast('ПОЛЬЗОВАТЕЛЬ УДАЛЁН');
+        } catch (err) {
+          btn.disabled = false;
+          showToast(err.message || 'ОШИБКА УДАЛЕНИЯ', true);
+        }
+      }
+
       /* ---------------------------------------------------------
          8. ПРИВЯЗКА ОБРАБОТЧИКОВ СОБЫТИЙ
          --------------------------------------------------------- */
@@ -2461,6 +3028,8 @@
           TelegramBridge.haptic('light');
           syncAllModules(true);
         });
+
+        document.getElementById('impersonate-exit-btn').addEventListener('click', handleExitImpersonation);
 
         document.getElementById('tabs-nav').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-tab]');
@@ -2474,9 +3043,16 @@
         });
 
         document.getElementById('main-area').addEventListener('click', (e) => {
-          const filterBtn = e.target.closest('[data-task-filter]');
-          if (filterBtn) {
-            appState.taskFilter = filterBtn.getAttribute('data-task-filter') || 'all';
+          const taskFilterBtn = e.target.closest('[data-task-filter]');
+          if (taskFilterBtn) {
+            appState.taskFilter = taskFilterBtn.getAttribute('data-task-filter') || 'all';
+            renderApp();
+            return;
+          }
+
+          const adminFilterBtn = e.target.closest('[data-admin-filter]');
+          if (adminFilterBtn) {
+            appState.adminFilter = adminFilterBtn.getAttribute('data-admin-filter') || 'all';
             renderApp();
             return;
           }
@@ -2490,6 +3066,24 @@
           const delBtn = e.target.closest('[data-action="delete"]');
           if (delBtn) {
             handleDeleteItem(delBtn);
+            return;
+          }
+
+          const impBtn = e.target.closest('[data-action="impersonate"]');
+          if (impBtn) {
+            handleSwitchProfile(impBtn.getAttribute('data-uid'), impBtn.getAttribute('data-label'));
+            return;
+          }
+
+          const roleBtn = e.target.closest('[data-action="toggle-user-role"]');
+          if (roleBtn) {
+            handleToggleUserRole(roleBtn);
+            return;
+          }
+
+          const delUserBtn = e.target.closest('[data-action="delete-user"]');
+          if (delUserBtn) {
+            handleDeleteUser(delUserBtn);
             return;
           }
 
@@ -2518,6 +3112,15 @@
             appState.selectedMood = moodBtn.getAttribute('data-mood');
             document.querySelectorAll('#mood-grid .mood-btn').forEach((btn) => {
               btn.classList.toggle('is-selected', btn === moodBtn);
+            });
+            return;
+          }
+
+          const newRoleBtn = e.target.closest('[data-new-role]');
+          if (newRoleBtn) {
+            appState.selectedNewRole = newRoleBtn.getAttribute('data-new-role');
+            document.querySelectorAll('#role-grid .mood-btn').forEach((btn) => {
+              btn.classList.toggle('is-selected', btn === newRoleBtn);
             });
             return;
           }
@@ -2562,10 +3165,7 @@
         if (TelegramBridge.isDemoRequested()) {
           activateDemoMode();
         } else {
-          const userBadge = document.getElementById('user-badge');
-          if (userBadge) {
-            userBadge.textContent = `UID // ${appState.userId}`;
-          }
+          updateModeBanners();
         }
 
         updateLiveClock();
